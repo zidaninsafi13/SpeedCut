@@ -1,0 +1,6 @@
+{
+  "name": "SpeedCut AI",
+  "description": "Lightweight modular browser video editor with 1-click local silence auto-cut, interactive 4-track timeline, and multi-NLE workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

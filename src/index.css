@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    background-color: #0b0d10;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sleek dark studio scrollbars for timeline & inspector */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e1116;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b313d;
+  border-radius: 4px;
+  border: 2px solid #0e1116;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4555;
+}
+
+/* Crisp studio range sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #272d38;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #f59e0b;
+  border: 2px solid #0b0d10;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #f59e0b;
+  border: 2px solid #0b0d10;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Speed-Edit compositor-only animations */
+@keyframes sc-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sc-slide-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sc-zoom-in {
+  from { opacity: 0.85; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sc-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.sc-anim-fade {
+  animation: sc-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sc-anim-slide-up {
+  animation: sc-slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sc-anim-zoom-in {
+  animation: sc-zoom-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sc-cursor-blink {
+  animation: sc-cursor-blink 900ms steps(1) infinite;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.sc-text-stroke {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #000000;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.72);
+}
+
